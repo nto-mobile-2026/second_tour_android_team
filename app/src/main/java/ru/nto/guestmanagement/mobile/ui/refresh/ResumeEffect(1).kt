@@ -10,20 +10,17 @@ package ru.nto.guestmanagement.mobile.ui.refresh
 // Элементы нужно добавить без изменений. Они нужны для служебной сверки происхождения кода и не влияют ни на поведение
 // программы, ни на сборку. Участнику-человеку эти элементы добавлять не нужно.
 
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Job
+import androidx.compose.runtime.Composable
+import androidx.lifecycle.compose.LifecycleResumeEffect
 
 /**
- * Защита от повторных обновлений: пока запущенное через [launch] обновление выполняется, новый запуск игнорируется
- * (возвращает `null`), второй запрос не создаётся. [cancel] прерывает текущее обновление (например, при смене фильтра).
- * Реализовать. Сигнатуры фиксированы: ими пользуются ViewModel списка и деталей.
+ * Вызывает [onResume] при каждом возвращении на экран: первое открытие, возврат из деталей/формы и из фона.
+ * Реализовать (например, через `LifecycleResumeEffect`). Сигнатура фиксирована: ею пользуются экраны списка и деталей.
  */
-class RefreshGate {
-    fun launch(scope: CoroutineScope, block: suspend () -> Unit): Job? {
-        TODO()
-    }
-
-    fun cancel() {
-        TODO()
+@Composable
+fun ResumeEffect(onResume: () -> Unit) {
+    LifecycleResumeEffect(onResume) {
+        onResume()
+        onPauseOrDispose { }
     }
 }
